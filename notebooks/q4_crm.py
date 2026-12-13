@@ -21,6 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+plt.rcParams.update({"font.size": 6.5, "axes.titlesize": 7, "axes.labelsize": 6.5})  # sized for a 8 cm wide figure in Word
 ROOT = Path(__file__).resolve().parents[1]
 CRM_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data" / "crm"
 FIG_DIR = ROOT / "figures"
@@ -88,14 +89,14 @@ def fig1_heatmap(closed):
     cell = closed.groupby(["sales_agent", "product"])["won"].agg(["mean", "size"]).reset_index()
     cell.loc[cell["size"] < MIN_DEALS, "mean"] = np.nan
     pivot = cell.pivot(index="sales_agent", columns="product", values="mean")
-    fig, ax = plt.subplots(figsize=(8, max(4, 0.28 * len(pivot))))
+    fig, ax = plt.subplots(figsize=(3.3, 3.7))
     im = ax.imshow(pivot.values, cmap="RdYlGn", vmin=0, vmax=1, aspect="auto")
-    ax.set_xticks(range(pivot.shape[1]), pivot.columns, rotation=45, ha="right")
-    ax.set_yticks(range(pivot.shape[0]), pivot.index, fontsize=7)
-    fig.colorbar(im, ax=ax, label="Win rate")
-    ax.set_title(f"Win rate by sales agent and product (cells with < {MIN_DEALS} deals blank)")
+    ax.set_xticks(range(pivot.shape[1]), pivot.columns, rotation=45, ha="right", fontsize=5)
+    ax.set_yticks(range(pivot.shape[0]), pivot.index, fontsize=4.5)
+    fig.colorbar(im, ax=ax, label="Win rate", shrink=0.8).ax.tick_params(labelsize=5)
+    ax.set_title(f"Win rate by agent and product (blank: < {MIN_DEALS} deals)")
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "q4_fig1_agent_product_heatmap.png", dpi=200)
+    fig.savefig(FIG_DIR / "q4_fig1_agent_product_heatmap.png", dpi=300)
     plt.close(fig)
     pivot.round(3).to_csv(FIG_DIR / "q4_fig1_agent_product_table.csv")
 
@@ -103,18 +104,18 @@ def fig1_heatmap(closed):
 def fig2_product(closed, by_prod):
     """Figure 2: win rate per product (bars, ordered by price) and sales-cycle days (box plot)."""
     order = list(by_prod.index)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(3.3, 1.7))
     a1.bar(order, by_prod["win_rate"], color="#4c72b0")
     a1.set_ylabel("Win rate")
-    a1.set_title("Win rate by product (low to high price)")
-    a1.tick_params(axis="x", rotation=45)
+    a1.set_title("Win rate (products by price)")
+    a1.tick_params(axis="x", rotation=60, labelsize=4.5)
     a2.boxplot([closed.loc[closed["product"] == p, "cycle_days"].dropna() for p in order])
     a2.set_xticks(range(1, len(order) + 1), order)  # set labels separately: works across matplotlib versions
-    a2.set_ylabel("Days from engage to close")
-    a2.set_title("Sales cycle length by product")
-    a2.tick_params(axis="x", rotation=45)
+    a2.set_ylabel("Days, engage to close")
+    a2.set_title("Sales cycle (days)")
+    a2.tick_params(axis="x", rotation=60, labelsize=4.5)
     fig.tight_layout()
-    fig.savefig(FIG_DIR / "q4_fig2_product_winrate_cycle.png", dpi=200)
+    fig.savefig(FIG_DIR / "q4_fig2_product_winrate_cycle.png", dpi=300)
     plt.close(fig)
 
 

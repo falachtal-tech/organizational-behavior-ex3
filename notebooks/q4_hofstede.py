@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+plt.rcParams.update({"font.size": 6.5, "axes.titlesize": 7, "axes.labelsize": 6.5})  # sized for a 8 cm wide figure in Word
 ROOT = Path(__file__).resolve().parents[1]
 DIMS = {"pdi": "Power distance", "idv": "Individualism", "mas": "Masculinity",
         "uai": "Uncertainty avoidance", "ltowvs": "Long-term orientation"}
@@ -37,15 +38,15 @@ print("\nGaps (market - Israel):\n", gaps.to_string())
 h3 = ["Uncertainty avoidance", "Long-term orientation", "Individualism"]
 x = np.arange(len(h3))
 w = 0.11
-fig, ax = plt.subplots(figsize=(9, 4.6))
+fig, ax = plt.subplots(figsize=(3.3, 2.1))
 colors = ["#d95f02"] + ["#7f8fa6"] * 6
 for i, (name, row) in enumerate(scores[h3].iterrows()):
     ax.bar(x + (i - 3) * w, row.values, w, label=name, color=colors[i] if i == 0 else None,
            edgecolor="black" if i == 0 else None, linewidth=0.8)
-ax.set_xticks(x, h3)
+ax.set_xticks(x, [d.replace(" ", "\n") for d in h3])  # two-line labels so they do not overlap
 ax.set_ylabel("Hofstede score (0-100)")
 ax.set_ylim(0, 105)
-ax.set_title("Israel vs. TechSee markets on the three dimensions in H3 (Hofstede, 2015)")
-ax.legend(ncol=4, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.1), frameon=False)
+ax.set_title("Israel vs. TechSee markets (Hofstede, 0-100)")
+ax.legend(ncol=4, fontsize=5.5, loc="upper center", bbox_to_anchor=(0.5, -0.27), frameon=False)
 fig.tight_layout()
-fig.savefig(ROOT / "figures/q4_fig3_hofstede.png", dpi=200)
+fig.savefig(ROOT / "figures/q4_fig3_hofstede.png", dpi=300, bbox_inches="tight")
