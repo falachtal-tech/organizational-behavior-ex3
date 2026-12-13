@@ -2,8 +2,8 @@
 
 Data: Maven Analytics "CRM Sales Opportunities" (source: data.world, public domain).
 It is SYNTHETIC: B2B sales pipeline of a fictitious computer-hardware company.
-Download from https://mavenanalytics.io/data-playground/crm-sales-opportunities (free sign-up)
-and put the CSV files in data/crm/ (sales_pipeline.csv, products.csv, sales_teams.csv).
+The CSV files (public domain) are in data/crm/; original download:
+https://mavenanalytics.io/data-playground/crm-sales-opportunities (free sign-up).
 
 Hypotheses (IV -> DV):
   H1: sales agent -> win rate, within the same product (chi-square per product)
@@ -44,8 +44,13 @@ def load():
     prod = pd.read_csv(CRM_DIR / "products.csv")
     price_col = next(c for c in prod.columns if "price" in c.lower())
     name_col = next(c for c in prod.columns if "product" in c.lower())
-    closed = closed.merge(prod[[name_col, price_col]].rename(columns={name_col: "product", price_col: "price"}),
-                          on="product", how="left")
+    # Product names differ between files ("GTXPro" vs "GTX Pro"), so join on a normalised key
+    key = lambda s: s.str.replace(" ", "", regex=False).str.lower()
+    closed["pkey"] = key(closed["product"])
+    prod["pkey"] = key(prod[name_col])
+    closed = closed.merge(prod[["pkey", price_col]].rename(columns={price_col: "price"}),
+                          on="pkey", how="left")
+    assert closed["price"].notna().all(), "some products have no price after the join"
     return closed
 
 
@@ -59,7 +64,10 @@ def h1_agent_effect(closed):
         chi2, p, dof, _ = stats.chi2_contingency(table)
         rows.append({"product": product, "agents": table.shape[0], "deals": len(g),
                      "win_rate": g["won"].mean(), "chi2": chi2, "p_value": p})
-    return pd.DataFrame(rows).sort_values("p_value")
+    out = pd.DataFrame(rows).sort_values("p_value")
+    # Seven products = seven tests, so also report a Bonferroni-adjusted p-value (capped at 1)
+    out["p_bonferroni"] = (out["p_value"] * len(out)).clip(upper=1.0)
+    return out
 
 
 def h2_product_effect(closed):
