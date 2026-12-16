@@ -7,7 +7,7 @@ Code and data for Exercise 3 (analysis of two challenges at TechSee). Written fo
 | Challenge | Dataset | Real or synthetic | Script |
 | --- | --- | --- | --- |
 | A. Product-to-Sales knowledge transfer (readiness for a feature launch) | Maven Analytics "CRM Sales Opportunities" (source: data.world, public domain) | **Synthetic**: B2B pipeline of a fictitious computer-hardware company | `notebooks/q4_crm.py` |
-| B. Cultural gaps in selling (Israel vs. US and European markets) | Hofstede Dimension Data Matrix, version 2015-12-08 (0-100 scale) | **Real**, external, national averages (not individual buyers) | `notebooks/q4_hofstede.py` |
+| B. Cultural gaps in selling (Israel vs. six comparison markets) | Hofstede Dimension Data Matrix, version 2015-12-08 (0-100 scale) | **Real**, external, national averages (not individual buyers) | `notebooks/q4_hofstede.py` |
 
 Neither dataset comes from TechSee; TechSee does not release internal data.
 
@@ -15,7 +15,7 @@ Neither dataset comes from TechSee; TechSee does not release internal data.
 
 - H1: sales agent -> win rate, within the same product (chi-square per product).
 - H2: product (price tier) -> win rate and sales-cycle days (chi-square; Kruskal-Wallis).
-- H3: Israel differs from the US and the European markets on uncertainty avoidance, long-term orientation and individualism (descriptive gaps and a distance measure; no significance test is possible on country averages).
+- H3: Israel differs from the comparison markets (US, UK, France, Spain, Portugal, Netherlands) on Hofstede's dimensions, mainly uncertainty avoidance and individualism (descriptive: gap per dimension and Euclidean distance on five dimensions; no significance test is possible on country averages).
 
 ## How to run
 
@@ -31,7 +31,8 @@ python notebooks/q4_crm.py                 # reads data/crm/, writes figures 1 a
 | --- | --- |
 | `q4_fig1_agent_product_heatmap.png` | Figure 1: win rate by agent and product |
 | `q4_fig2_product_winrate_cycle.png` | Figure 2: win rate and sales-cycle days by product |
-| `q4_fig3_hofstede.png` | Figure 3: Israel vs. seven markets on the three H3 dimensions |
+| `q4_fig3_hofstede.png` | Figure 3: Israel vs. six comparison markets on uncertainty avoidance, long-term orientation and individualism |
+| `q4_hofstede_table.csv` | Scores on five dimensions and Euclidean distance to Israel |
 
 ## Limitations
 
