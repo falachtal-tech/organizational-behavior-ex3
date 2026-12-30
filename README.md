@@ -45,3 +45,13 @@ python notebooks/q4_crm.py                 # reads data/crm/, writes figures 1 a
 - H2: win rate does not differ by product (chi-square p = 0.37); sales-cycle length differs only weakly (Kruskal-Wallis p = 0.087, not significant at 5%). Details: `figures/q4_h2_results.csv`.
 - Product GTK 500 has only 25 closed deals, so its numbers are unstable.
 - Product names differ between files ("GTXPro" in the pipeline, "GTX Pro" in the price list); the script joins on a normalised key.
+
+## Final project: three additional figures
+
+`python notebooks/final_figures.py` uses the same two datasets and writes:
+
+| File | Content |
+| --- | --- |
+| `final_fig3_winrate_by_manager.png` | Win rate by sales manager with 95% intervals (synthetic CRM data; chi-square p = 0.79) |
+| `final_fig5_distance_ranking.png` | Cultural distance of each market from Israel |
+| `final_fig6_gap_heatmap.png` | Gap per Hofstede dimension, market minus Israel |
